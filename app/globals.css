@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  /* Auditorium ink, marigold marquee, ticket paper */
+  --background: oklch(0.16 0.025 255);
+  --foreground: oklch(0.95 0.015 85);
+  --card: oklch(0.21 0.03 255);
+  --card-foreground: oklch(0.95 0.015 85);
+  --popover: oklch(0.21 0.03 255);
+  --popover-foreground: oklch(0.95 0.015 85);
+  --primary: oklch(0.8 0.15 72);
+  --primary-foreground: oklch(0.18 0.03 255);
+  --secondary: oklch(0.26 0.03 255);
+  --secondary-foreground: oklch(0.95 0.015 85);
+  --muted: oklch(0.26 0.03 255);
+  --muted-foreground: oklch(0.72 0.025 255);
+  --accent: oklch(0.29 0.035 255);
+  --accent-foreground: oklch(0.95 0.015 85);
+  --destructive: oklch(0.66 0.2 25);
+  --success: oklch(0.74 0.15 160);
+  --border: oklch(0.95 0.015 85 / 10%);
+  --input: oklch(0.95 0.015 85 / 16%);
+  --ring: oklch(0.8 0.15 72);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.ticket-notch {
+  --notch: 14px;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--notch-y, 62%), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--notch-y, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
